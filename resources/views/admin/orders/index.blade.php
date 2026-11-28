@@ -61,7 +61,7 @@
                     <td class="px-5 py-3">{{ $order->items_count }}</td>
                     <td class="px-5 py-3 font-bold">৳{{ number_format($order->total, 2) }}</td>
                     <td class="px-5 py-3"><p class="font-semibold text-emerald-700">৳{{ number_format(max(0, $received), 2) }}</p><p class="text-xs text-rose-600">Due ৳{{ number_format(max(0, $order->total - $received), 2) }}</p></td>
-                    <td class="px-5 py-3"><span class="rounded-full px-2 py-0.5 text-xs font-bold {{ $order->statusBadge() }}">{{ str_replace('_', ' ', $order->status) }}</span></td>
+                    <td class="px-5 py-3"><span class="rounded-full px-2 py-0.5 text-xs font-bold {{ $order->statusBadge() }}">{{ __(ucfirst(str_replace('_', ' ', $order->status))) }}</span></td>
                     <td class="px-5 py-3 text-xs text-slate-500">{{ $order->created_at->format('d M Y H:i') }}</td>
                     <td class="px-5 py-3 text-right"><a href="{{ route('admin.orders.show', $order->order_no) }}" class="font-semibold text-emerald-700">{{ __('Open') }}</a></td>
                 </tr>
