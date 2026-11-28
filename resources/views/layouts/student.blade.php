@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') — {{ \App\Models\Setting::get('site_name', "Alom's English Center") }}</title>
+    <title>@yield('title', __('Dashboard')) — {{ \App\Models\Setting::get('site_name', "Alom's English Center") }}</title>
     @include('partials.assets')
     <script>(function(){var t=localStorage.getItem('aec-admin-theme')||'system';document.documentElement.dataset.theme=(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light';})();</script>
     <style>
@@ -49,21 +49,21 @@
 
         @php
             $nav = [
-                ['student.dashboard', 'Dashboard', '🏠'],
-                ['student.courses', 'My courses', '📚'],
-                ['student.live-classes', 'Live classes', '🎥'],
-                ['student.assignments.index', 'Assignments', '📄'],
-                ['student.library.index', 'Library', '📚'],
-                ['ai-agent.index', 'AI Study Assistant', '✨'],
-                ['student.online-batches', 'Online live batches', '💻'],
-                ['coaching-fees.student', 'Coaching fees', '💰'],
-                ['student.exams.index', 'Exams', '📝'],
-                ['student.ebooks', 'E-books', '📖'],
-                ['student.certificates', 'Certificates', '🏅'],
-                ['student.orders', 'Orders', '🧾'],
-                ['student.profile', 'Profile', '👤'],
-                ['notices.index', 'Notice board', '📣'],
-                ['complaints.index', 'Complaints', '🛟']
+                ['student.dashboard', __('Dashboard'), '🏠'],
+                ['student.courses', __('My courses'), '📚'],
+                ['student.live-classes', __('Live classes'), '🎥'],
+                ['student.assignments.index', __('Assignments'), '📄'],
+                ['student.library.index', __('Library'), '📚'],
+                ['ai-agent.index', __('AI Study Assistant'), '✨'],
+                ['student.online-batches', __('Online live batches'), '💻'],
+                ['coaching-fees.student', __('Coaching fees'), '💰'],
+                ['student.exams.index', __('Exams'), '📝'],
+                ['student.ebooks', __('E-books'), '📖'],
+                ['student.certificates', __('Certificates'), '🏅'],
+                ['student.orders', __('Orders'), '🧾'],
+                ['student.profile', __('Profile'), '👤'],
+                ['notices.index', __('Notice board'), '📣'],
+                ['complaints.index', __('Complaints'), '🛟']
             ];
         @endphp
 
@@ -78,24 +78,24 @@
 
         <div class="mt-auto space-y-1 border-t border-slate-100 pt-4 text-sm">
             @if (auth()->user()->isAdmin() || auth()->user()->isInstructor())
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 role-nav-link text-slate-300 hover:bg-white/10">⚙️ Admin panel</a>
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 role-nav-link text-slate-300 hover:bg-white/10">⚙️ {{ __('Admin panel') }}</a>
             @endif
-            <a href="{{ route('courses.index') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-300 hover:bg-white/10">🔎 Browse courses</a>
+            <a href="{{ route('courses.index') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-300 hover:bg-white/10">🔎 {{ __('Browse courses') }}</a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-rose-600 hover:bg-rose-50">🚪 Log out</button>
+                <button class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-rose-600 hover:bg-rose-50">🚪 {{ __('Log out') }}</button>
             </form>
         </div>
     </aside>
 
     <div class="flex min-w-0 flex-1 flex-col">
         <header class="role-topbar sticky top-0 z-30 flex min-h-[68px] items-center gap-3 border-b border-slate-200 px-4 py-3 sm:px-6">
-            <button type="button" id="mobile-nav-toggle" class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 lg:hidden" aria-controls="mobile-portal-nav" aria-expanded="false">☰ <span class="sr-only">Open navigation</span></button>
+            <button type="button" id="mobile-nav-toggle" class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 lg:hidden" aria-controls="mobile-portal-nav" aria-expanded="false">☰ <span class="sr-only">{{ __('Open navigation') }}</span></button>
             <a href="{{ route('student.dashboard') }}" class="font-extrabold text-slate-900 lg:hidden">AEC</a>
-            <h1 class="text-lg font-bold text-slate-900">@yield('heading', 'Dashboard')</h1>
+            <h1 class="text-lg font-bold text-slate-900">@yield('heading', __('Dashboard'))</h1>
             <div class="ml-auto flex items-center gap-3">
                 @include('partials.communication-badges')
-                <a href="{{ route('cart.index') }}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm">🛒</a>
+                <a href="{{ route('cart.index') }}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm" aria-label="{{ __('Cart') }}">🛒</a>
                 <div class="flex items-center gap-2">
                     <img src="{{ auth()->user()->avatarUrl() }}" class="h-8 w-8 rounded-full object-cover" alt="">
                     <div class="hidden text-xs sm:block">
