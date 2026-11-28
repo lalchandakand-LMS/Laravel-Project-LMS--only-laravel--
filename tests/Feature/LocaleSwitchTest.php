@@ -27,6 +27,12 @@ class LocaleSwitchTest extends TestCase
         $this->assertSame('ব্যবহারকারী', __('Users'));
         $this->assertSame('কোর্সসমূহ', __('Courses'));
         $this->assertSame('ব্যাচসমূহ', __('Batches'));
+        $this->assertSame('সবার জন্য, সর্বত্র মানসম্মত শিক্ষা।', __('Quality education for everyone, everywhere.'));
+        $this->assertSame('গুরুত্বপূর্ণ লিংক', __('Links'));
+        $this->assertSame('যেভাবে পেমেন্ট করবেন', __('Pay With'));
+        $this->assertSame('শিগগিরই আসছে', __('Coming soon'));
+        $this->assertSame('ইংরেজি কোর্স, স্পোকেন ইংলিশ ও গ্রামার', __('English Courses, Spoken English & Grammar'));
+        $this->assertSame('ফ্ল্যাশ সেল', __('FLASH SALE'));
         $this->assertSame('প্রশ্ন ব্যাংক', __('Question Bank'));
         $this->assertSame('অর্ডার', __('Orders'));
         $this->assertSame('হোমপেজ স্লাইডার', __('Home page slider'));
