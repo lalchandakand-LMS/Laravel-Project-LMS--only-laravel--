@@ -117,7 +117,7 @@
     <div class="flex min-w-0 flex-1 flex-col">
         <header class="role-topbar sticky top-0 z-30 flex min-h-[68px] items-center gap-3 border-b border-slate-200 px-4 py-3 sm:px-6">
             <button type="button" id="mobile-nav-toggle" class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 lg:hidden" aria-controls="mobile-portal-nav" aria-expanded="false">☰ <span class="sr-only">{{ __('Open navigation') }}</span></button>
-            <h1 class="text-lg font-bold text-slate-900">@yield('heading', __(__('Dashboard')))</h1>
+            <h1 class="text-lg font-bold text-slate-900">@yield('heading', __('Dashboard'))</h1>
             <div class="ml-auto flex items-center gap-3 text-sm">
                 @yield('actions')
                 @include('partials.communication-badges')
