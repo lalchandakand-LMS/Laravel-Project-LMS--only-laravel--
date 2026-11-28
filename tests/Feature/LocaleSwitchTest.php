@@ -13,6 +13,7 @@ class LocaleSwitchTest extends TestCase
         Route::middleware('web')->get('/__test/default-locale', fn () => response(app()->getLocale()));
 
         $this->get('/__test/default-locale')->assertOk()->assertSeeText('bn');
+        $this->assertSame('অনলাইন কোর্স', __('Online Course'));
     }
 
     public function test_selected_locale_is_applied_on_the_next_web_request(): void
