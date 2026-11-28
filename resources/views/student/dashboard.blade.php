@@ -1,6 +1,6 @@
 @extends('layouts.student')
-@section('title', __(__('Dashboard')))
-@section('heading', __(__('Dashboard')))
+@section('title', __('Dashboard'))
+@section('heading', __('Dashboard'))
 @section('content')
 <div class="mb-5"><a href="{{ route('student.attendance') }}" class="inline-flex rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-700">{{ __('My attendance report') }}</a></div>
 @include('partials.dashboard-banner')
