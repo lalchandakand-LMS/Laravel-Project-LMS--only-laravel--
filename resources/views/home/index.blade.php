@@ -1,6 +1,6 @@
 @extends('layouts.app')
-@section('title', 'English Courses, Spoken English & Grammar')
-@section('meta_description', 'Learn spoken English, grammar, vocabulary, writing and communication skills with guided courses at Alom\'s English Center.')
+@section('title', __('English Courses, Spoken English & Grammar'))
+@section('meta_description', __('Learn spoken English, grammar, vocabulary, writing and communication skills with guided courses at Alom\'s English Center.'))
 @section('content')
 @php($homepageSectionOrder = \App\Support\HomepageSectionOrder::normalize($homepageSettings['homepage_section_order'] ?? null))
 <style>
@@ -129,11 +129,11 @@
         </div>
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             @foreach ([
-                ['video', 'Recorded lessons', 'Review course lessons at a pace that works for you.', 'from-cyan-100 to-sky-50', 'text-cyan-800'],
-                ['monitor', 'Live classes', 'Join published live sessions when they are scheduled.', 'from-emerald-100 to-green-50', 'text-emerald-800'],
-                ['clipboard-check', 'Practice & exams', 'Use assessments in your enrolled course to track learning.', 'from-violet-100 to-purple-50', 'text-violet-800'],
-                ['book-open', 'Study resources', 'Find course materials and e-books from the LMS library.', 'from-amber-100 to-emerald-50', 'text-amber-800'],
-                ['graduation-cap', 'Teacher guidance', 'Learn with instructors and follow a structured course path.', 'from-rose-100 to-pink-50', 'text-rose-800'],
+                ['video', __('Recorded lessons'), __('Review course lessons at a pace that works for you.'), 'from-cyan-100 to-sky-50', 'text-cyan-800'],
+                ['monitor', __('Live classes'), __('Join published live sessions when they are scheduled.'), 'from-emerald-100 to-green-50', 'text-emerald-800'],
+                ['clipboard-check', __('Practice & exams'), __('Use assessments in your enrolled course to track learning.'), 'from-violet-100 to-purple-50', 'text-violet-800'],
+                ['book-open', __('Study resources'), __('Find course materials and e-books from the LMS library.'), 'from-amber-100 to-emerald-50', 'text-amber-800'],
+                ['graduation-cap', __('Teacher guidance'), __('Learn with instructors and follow a structured course path.'), 'from-rose-100 to-pink-50', 'text-rose-800'],
             ] as [$icon, $title, $description, $palette, $tone])
                 <article class="rounded-3xl border border-white bg-gradient-to-br {{ $palette }} p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                     <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white/80 {{ $tone }} shadow-sm">@include('partials.icon',['name'=>$icon,'class'=>'h-6 w-6'])</span>
@@ -174,10 +174,10 @@
         </div>
         <div class="grid grid-cols-2 gap-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-4 sm:gap-5 sm:p-7">
             @foreach ([
-                [$homepageSettings['homepage_stats_students_label'] ?? 'Students', $stats['students'], $homepageSettings['homepage_stats_students_icon'] ?? 'users'],
-                [$homepageSettings['homepage_stats_courses_label'] ?? 'Courses', $stats['courses'], $homepageSettings['homepage_stats_courses_icon'] ?? 'book-open'],
-                [$homepageSettings['homepage_stats_teachers_label'] ?? 'Teachers', $stats['instructors'], $homepageSettings['homepage_stats_teachers_icon'] ?? 'graduation-cap'],
-                [$homepageSettings['homepage_stats_lessons_label'] ?? 'Videos / Lessons', $stats['lessons'], $homepageSettings['homepage_stats_lessons_icon'] ?? 'video'],
+                [$homepageSettings['homepage_stats_students_label'] ?? __('Students'), $stats['students'], $homepageSettings['homepage_stats_students_icon'] ?? 'users'],
+                [$homepageSettings['homepage_stats_courses_label'] ?? __('Courses'), $stats['courses'], $homepageSettings['homepage_stats_courses_icon'] ?? 'book-open'],
+                [$homepageSettings['homepage_stats_teachers_label'] ?? __('Teachers'), $stats['instructors'], $homepageSettings['homepage_stats_teachers_icon'] ?? 'graduation-cap'],
+                [$homepageSettings['homepage_stats_lessons_label'] ?? __('Videos / Lessons'), $stats['lessons'], $homepageSettings['homepage_stats_lessons_icon'] ?? 'video'],
             ] as [$label, $value, $icon])
                 <div class="rounded-2xl bg-slate-50 p-4 text-center sm:p-5">
                     <span class="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-emerald-100 text-emerald-700">@include('partials.icon',['name'=>$icon])</span>
@@ -292,7 +292,7 @@
         <div class="flex flex-wrap items-end justify-between gap-4"><div><p class="text-xs font-extrabold uppercase tracking-[.2em] text-emerald-700">{{ __('Learn in person') }}</p><h2 class="mt-2 text-3xl font-black tracking-tight text-slate-900">{{ $homepageSettings['homepage_branches_title'] ?? __('Visit an English learning centre') }}</h2><p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{{ $homepageSettings['homepage_branches_subtitle'] ?? __('Find a nearby Alom’s English Center branch and ask about classroom programmes.') }}</p></div><a href="{{ route('coaching-admission.create') }}" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-800 hover:border-emerald-300 hover:text-emerald-800">{{ __('Classroom admission') }} @include('partials.icon',['name'=>'arrow-right','class'=>'h-4 w-4'])</a></div>
         <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @forelse($branches as $branch)
-                <a href="{{ route('contact') }}?branch={{ urlencode($branch->name) }}" class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"><span class="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-700">@include('partials.icon',['name'=>'building'])</span><h3 class="mt-4 text-base font-extrabold text-slate-900">{{ $branch->name }}</h3><p class="mt-2 flex items-start gap-2 text-sm leading-6 text-slate-600"><span class="mt-1 text-emerald-700">@include('partials.icon',['name'=>'map-pin','class'=>'h-4 w-4'])</span>{{ $branch->address ?: __('Contact this centre for its address.') }}</p>@if($branch->phone)<p class="mt-3 text-sm font-bold text-emerald-700">{{ $branch->phone }}</p>@endif<span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-emerald-700">Contact branch @include('partials.icon',['name'=>'arrow-right','class'=>'h-4 w-4'])</span></a>
+                <a href="{{ route('contact') }}?branch={{ urlencode($branch->name) }}" class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"><span class="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-700">@include('partials.icon',['name'=>'building'])</span><h3 class="mt-4 text-base font-extrabold text-slate-900">{{ $branch->name }}</h3><p class="mt-2 flex items-start gap-2 text-sm leading-6 text-slate-600"><span class="mt-1 text-emerald-700">@include('partials.icon',['name'=>'map-pin','class'=>'h-4 w-4'])</span>{{ $branch->address ?: __('Contact this centre for its address.') }}</p>@if($branch->phone)<p class="mt-3 text-sm font-bold text-emerald-700">{{ $branch->phone }}</p>@endif<span class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-emerald-700">{{ __('Contact branch') }} @include('partials.icon',['name'=>'arrow-right','class'=>'h-4 w-4'])</span></a>
             @empty
                 <p class="rounded-2xl border border-dashed border-slate-300 p-6 text-sm text-slate-600 sm:col-span-2 lg:col-span-4">{{ __('Branch information will appear here when an active centre is added in Admin.') }}</p>
             @endforelse
