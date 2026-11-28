@@ -1,0 +1,23 @@
+<?php
+
+namespace Tests\\Feature;
+
+use Illuminate\\Support\\Facades\\Route;
+use Tests\\TestCase;
+
+class LocaleSwitchTest extends TestCase
+{
+    public function test_selected_locale_is_applied_on_the_next_web_request(): void
+    {
+        Route::middleware('web')->get('/__test/current-locale', fn () => response(app()->getLocale()));
+
+        $this->get('/language/bn')->assertRedirect();
+
+        $this->get('/__test/current-locale')->assertOk()->assertSeeText('bn');
+    }
+
+    public function test_unsupported_locale_cannot_be_selected(): void
+    {
+        $this->get('/language/fr')->assertNotFound();
+    }
+}
