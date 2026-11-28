@@ -153,13 +153,13 @@
             <p class="text-xs font-extrabold uppercase tracking-[.2em] text-emerald-700">{{ __('Learning preview') }}</p>
             <h2 class="mt-3 max-w-xl text-3xl font-black leading-tight tracking-tight text-slate-950 sm:text-4xl">{{ $homepageSettings['homepage_learning_preview_title'] ?? __('A flexible learning experience, built around your day.') }}</h2>
             <p class="mt-4 max-w-xl text-sm leading-7 text-slate-600">{{ $homepageSettings['homepage_learning_preview_subtitle'] ?? __('Explore online courses, revisit lessons when you need them and keep your learning moving from any device.') }}</p>
-            <div class="mt-6 flex flex-wrap gap-3"><a href="{{ route('courses.index') }}" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-emerald-700">Browse online courses @include('partials.icon',['name'=>'arrow-right'])</a>@if($previewPhone = \App\Models\Setting::get('site_phone'))<a href="tel:{{ preg_replace('/[^0-9+]/', '', $previewPhone) }}" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800">@include('partials.icon',['name'=>'phone']) Get learning support</a>@endif</div>
+            <div class="mt-6 flex flex-wrap gap-3"><a href="{{ route('courses.index') }}" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-emerald-700">Browse online courses @include('partials.icon',['name'=>'arrow-right'])</a>@if($previewPhone = \App\Models\Setting::get('site_phone'))<a href="tel:{{ preg_replace('/[^0-9+]/', '', $previewPhone) }}" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800">@include('partials.icon',['name'=>'phone']) {{ __('Get learning support') }}</a>@endif</div>
         </div>
         @php($previewCourse = $featured->first() ?? $latest->first())
         <a href="{{ $previewCourse ? route('courses.show', $previewCourse->slug) : route('courses.index') }}" class="group relative overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-3 shadow-xl transition hover:-translate-y-1">
             @if($previewCourse)<img src="{{ $previewCourse->thumbnail_url }}" alt="{{ $previewCourse->title }} course preview" loading="lazy" class="aspect-video w-full rounded-[1.25rem] object-cover">@else<div class="grid aspect-video place-items-center rounded-[1.25rem] bg-gradient-to-br from-emerald-100 to-sky-100">@include('partials.icon',['name'=>'book-open','class'=>'h-16 w-16 text-emerald-700'])</div>@endif
             <span class="absolute left-6 top-6 grid h-12 w-12 place-items-center rounded-full bg-white text-emerald-700 shadow-lg transition group-hover:scale-105">@include('partials.icon',['name'=>'play','class'=>'h-5 w-5'])</span>
-            <div class="p-4"><p class="text-xs font-bold uppercase tracking-widest text-emerald-700">{{ __('Start learning today') }}</p><strong class="mt-1 block text-lg font-extrabold text-slate-900">{{ $previewCourse?->title ?? __('Explore our learning library') }}</strong><span class="mt-2 inline-flex items-center gap-1 text-sm font-bold text-emerald-700">View course @include('partials.icon',['name'=>'arrow-right','class'=>'h-4 w-4'])</span></div>
+            <div class="p-4"><p class="text-xs font-bold uppercase tracking-widest text-emerald-700">{{ __('Start learning today') }}</p><strong class="mt-1 block text-lg font-extrabold text-slate-900">{{ $previewCourse?->title ?? __('Explore our learning library') }}</strong><span class="mt-2 inline-flex items-center gap-1 text-sm font-bold text-emerald-700">{{ __('View course') }} @include('partials.icon',['name'=>'arrow-right','class'=>'h-4 w-4'])</span></div>
         </a>
     </div>
 </section>
@@ -216,7 +216,7 @@
                     </div>
                     <h3 class="mt-5 text-lg font-extrabold text-slate-900">{{ $category->name }}</h3>
                     <p class="mt-1 line-clamp-2 text-sm text-slate-600">{{ $category->description }}</p>
-                    <span class="mt-4 inline-block text-xs font-bold text-slate-600">{{ ($category->direct_published_courses_count ?? 0) + ($category->additional_published_courses_count ?? 0) }} courses</span>
+                    <span class="mt-4 inline-block text-xs font-bold text-slate-600">{{ ($category->direct_published_courses_count ?? 0) + ($category->additional_published_courses_count ?? 0) }} {{ __('courses') }}</span>
                     </div>
                 </a>
             @empty
@@ -262,7 +262,7 @@
                     <span class="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-300 text-2xl text-slate-950">⌨</span>
                     <h3 class="mt-5 text-lg font-extrabold">{{ __('Online courses') }}</h3>
                     <p class="mt-2 text-sm leading-6 text-slate-300">{{ __('Structured lessons and practice in your LMS account.') }}</p>
-                    <span class="mt-5 inline-block text-sm font-bold text-emerald-300">{{ __('View courses →') }}</span>
+                    <span class="mt-5 inline-block text-sm font-bold text-emerald-300">{{ __('{{ __('View course') }}s →') }}</span>
                 </a>
                 <a href="{{ route('coaching-admission.create') }}" class="group rounded-3xl border border-white/10 p-5 transition hover:-translate-y-1 hover:border-emerald-300/50 sm:mt-10" style="background-color:#0d3a3e">
                     <span class="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-300 text-slate-950">@include('partials.icon',['name'=>'building','class'=>'h-6 w-6'])</span>
@@ -353,7 +353,7 @@
     <div class="mx-auto max-w-7xl px-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
             <div><h2 class="text-2xl font-extrabold text-slate-900 sm:text-3xl">{{ $homepageSettings['homepage_live_classes_title'] ?? __('Upcoming live classes') }}</h2><p class="mt-1 text-slate-500">{{ $homepageSettings['homepage_live_classes_subtitle'] ?? __('Join scheduled learning sessions with our instructors.') }}</p></div>
-            <a href="{{ route('courses.index') }}" class="text-sm font-bold text-emerald-700">Explore courses →</a>
+            <a href="{{ route('courses.index') }}" class="text-sm font-bold text-emerald-700">{{ __('Explore courses →') }}</a>
         </div>
         <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($upcomingLiveClasses as $class)
@@ -361,15 +361,15 @@
                     <div class="flex items-center justify-between gap-2"><span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">{{ $class->platform }}</span><span class="text-xs font-semibold text-slate-500">{{ $class->starts_at->format('d M Y') }}</span></div>
                     <h3 class="mt-4 text-lg font-bold text-slate-900">{{ $class->title }}</h3>
                     <p class="mt-1 text-sm text-slate-500">{{ $class->course?->title }}</p>
-                    <p class="mt-3 text-sm text-slate-600">{{ $class->starts_at->format('h:i A') }} · {{ $class->duration_minutes }} minutes</p>
-                    <a href="{{ $class->course ? route('courses.show', $class->course->slug) : route('courses.index') }}" class="mt-4 inline-flex text-sm font-bold text-emerald-700">{{ __('View course details →') }}</a>
+                    <p class="mt-3 text-sm text-slate-600">{{ $class->starts_at->format('h:i A') }} · {{ $class->duration_minutes }} {{ __('minutes') }}</p>
+                    <a href="{{ $class->course ? route('courses.show', $class->course->slug) : route('courses.index') }}" class="mt-4 inline-flex text-sm font-bold text-emerald-700">{{ __('{{ __('View course') }} details →') }}</a>
                 </article>
             @empty
                 <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:col-span-2 lg:col-span-3">
                     <span class="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-100 text-emerald-700">@include('partials.icon',['name'=>'monitor','class'=>'h-6 w-6'])</span>
                     <h3 class="mt-4 font-extrabold text-slate-900">{{ __('No live classes scheduled right now') }}</h3>
                     <p class="mt-1 text-sm text-slate-600">{{ __('Upcoming sessions will appear here when they are published.') }}</p>
-                    <a href="{{ route('courses.index') }}" class="mt-4 inline-flex text-sm font-bold text-emerald-700">Explore courses →</a>
+                    <a href="{{ route('courses.index') }}" class="mt-4 inline-flex text-sm font-bold text-emerald-700">{{ __('Explore courses →') }}</a>
                 </article>
             @endforelse
         </div>
@@ -386,7 +386,7 @@
             <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <span class="text-xs font-bold uppercase tracking-wide text-emerald-700">{{ $exam->course?->title }}</span>
                 <h3 class="mt-2 font-bold text-slate-900">{{ $exam->title }}</h3>
-                <p class="mt-2 text-sm text-slate-600">{{ $exam->total_marks }} marks · {{ $exam->duration_minutes }} minutes</p>
+                <p class="mt-2 text-sm text-slate-600">{{ $exam->total_marks }} {{ __('marks') }} · {{ $exam->duration_minutes }} {{ __('minutes') }}</p>
                 <p class="mt-1 text-xs text-slate-500">{{ $exam->starts_at ? $exam->starts_at->format('d M Y, h:i A') : __('Schedule announced in student portal') }}</p>
             </article>
         @empty
@@ -413,14 +413,14 @@
                     <h3 class="mt-4 font-bold text-slate-900"><a href="{{ route('instructors.show', $teacher) }}" class="hover:text-emerald-700">{{ $teacher->name }}</a></h3>
                     @if ($teacher->designation)<p class="mt-1 text-sm font-semibold text-emerald-700">{{ $teacher->designation }}</p>@endif
                     @if ($teacher->bio)<p class="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">{{ $teacher->bio }}</p>@endif
-                    <p class="mt-3 text-xs text-slate-500">{{ $teacher->courses_count }} published learning courses</p>
+                    <p class="mt-3 text-xs text-slate-500">{{ $teacher->courses_count }} {{ __('published learning courses') }}</p>
                 </article>
             @empty
                 <article class="rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:col-span-2 lg:col-span-3">
                     <span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-sky-100 text-sky-700">@include('partials.icon',['name'=>'graduation-cap','class'=>'h-6 w-6'])</span>
                     <h3 class="mt-4 font-extrabold text-slate-900">{{ __('Instructor profiles are being updated') }}</h3>
                     <p class="mt-1 text-sm text-slate-600">{{ __('Teacher profiles will appear here when published.') }}</p>
-                    <a href="{{ route('courses.index') }}" class="mt-4 inline-flex text-sm font-bold text-emerald-700">Explore courses →</a>
+                    <a href="{{ route('courses.index') }}" class="mt-4 inline-flex text-sm font-bold text-emerald-700">{{ __('Explore courses →') }}</a>
                 </article>
             @endforelse
         </div>
@@ -453,12 +453,12 @@
         <div class="mx-auto mt-9 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3 {{ $reviews->count() === 1 ? 'max-w-xl' : '' }}">
             @foreach ($reviews as $review)
                 <figure class="flex h-full flex-col rounded-2xl border border-white/10 bg-slate-800/90 p-5 shadow-xl">
-                    @if($review->videoEmbedUrl())<button type="button" data-review-video="{{ $review->videoEmbedUrl() }}" data-review-name="{{ $review->user?->name ?? 'Student' }}" class="group relative mb-4 block w-full overflow-hidden rounded-xl bg-slate-900 text-left"><img src="{{ $review->user?->avatarUrl() ?? asset('images/aec-logo.svg') }}" alt="" class="aspect-video w-full object-cover opacity-45 transition group-hover:opacity-60"><span class="absolute inset-0 grid place-items-center"><span class="grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-white shadow-lg">@include('partials.icon',['name'=>'play','class'=>'h-6 w-6'])</span></span><span class="absolute bottom-3 left-3 text-xs font-bold text-white">Play video review</span></button>@endif
+                    @if($review->videoEmbedUrl())<button type="button" data-review-video="{{ $review->videoEmbedUrl() }}" data-review-name="{{ $review->user?->name ?? 'Student' }}" class="group relative mb-4 block w-full overflow-hidden rounded-xl bg-slate-900 text-left"><img src="{{ $review->user?->avatarUrl() ?? asset('images/aec-logo.svg') }}" alt="" class="aspect-video w-full object-cover opacity-45 transition group-hover:opacity-60"><span class="absolute inset-0 grid place-items-center"><span class="grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-white shadow-lg">@include('partials.icon',['name'=>'play','class'=>'h-6 w-6'])</span></span><span class="absolute bottom-3 left-3 text-xs font-bold text-white">{{ __('Play video review') }}</span></button>@endif
                     <div class="flex items-center justify-between"><span class="text-sm tracking-wider text-amber-300">{{ str_repeat('★', $review->rating) }}<span class="text-slate-500">{{ str_repeat('★', 5 - $review->rating) }}</span></span><span class="text-3xl leading-none text-cyan-300/70">“</span></div>
                     <blockquote class="mt-2 flex-1 text-sm leading-relaxed text-slate-200">“{{ $review->comment }}”</blockquote>
                     <figcaption class="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
                         <img src="{{ $review->user?->avatarUrl() ?? asset('images/aec-logo.svg') }}" class="h-10 w-10 rounded-full object-cover" alt="">
-                        <div class="min-w-0"><p class="truncate text-sm font-bold text-white">{{ $review->user?->name ?? __('Former student') }}</p><p class="text-xs font-semibold text-cyan-300">@if ($review->user && $review->course && \App\Services\EnrollmentEligibility::hasCourse($review->user, $review->course)) ✓ Verified Student @else Student Review @endif</p></div>
+                        <div class="min-w-0"><p class="truncate text-sm font-bold text-white">{{ $review->user?->name ?? __('Former student') }}</p><p class="text-xs font-semibold text-cyan-300">@if ($review->user && $review->course && \App\Services\EnrollmentEligibility::hasCourse($review->user, $review->course)) ✓ {{ __('Verified Student') }} @else {{ __('Student Review') }} @endif</p></div>
                     </figcaption>
                 </figure>
             @endforeach
