@@ -6,8 +6,7 @@
 @endsection
 @section('content')
 <p class="mb-4 text-sm text-slate-600">
-    These slides rotate at the top of the home page. Drag order is controlled by the “Sort order” field (lower numbers first).
-    When no slide is active, the built-in default hero is shown.
+    {{ __('These slides rotate at the top of the home page. Drag order is controlled by the “Sort order” field (lower numbers first). When no slide is active, the built-in default hero is shown.') }}
 </p>
 
 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
