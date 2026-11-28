@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', __(__('Branch dashboard')))
+@section('title', __('Branch dashboard'))
 @section('heading', $branch->name)
 @section('content')
 @include('partials.dashboard-banner')
