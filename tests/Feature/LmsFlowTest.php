@@ -37,6 +37,7 @@ class LmsFlowTest extends TestCase
 
         $this->get('/')
             ->assertOk()
+            ->assertSee('lang="bn"', false)
             ->assertSee("Alom's English Center")
             ->assertSee('আপনার শেখার পথ বেছে নিন')
             ->assertSee('অনলাইন ব্যাচে ভর্তি চলছে!')
