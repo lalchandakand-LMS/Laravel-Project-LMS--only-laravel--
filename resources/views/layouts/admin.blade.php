@@ -45,8 +45,8 @@
         <nav class="mt-3 min-h-0 flex-1 space-y-1 overflow-y-auto pr-1 text-sm">
             @php($menu = [
                 ['admin.dashboard','Dashboard','▦','admin.dashboard'],
-                ['admin.users.index','Students','♟','admin.users.*','role=student'],
-                ['admin.users.index','Teachers','✦','admin.users.*','role=instructor'],
+                ['admin.users.index','শিক্ষার্থী','♟','admin.users.*','role=student'],
+                ['admin.users.index','শিক্ষকবৃন্দ','✦','admin.users.*','role=instructor'],
                 ['admin.courses.index','Courses','▣','admin.courses.*'],
                 ['admin.batches.index','Batches','▤','admin.batches.*'],
                 ['admin.exams.index','Exams','✎','admin.exams.*'],

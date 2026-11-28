@@ -317,6 +317,11 @@ Route::middleware(['auth', 'required.email.verified', 'role:admin,instructor'])-
         Route::get('students/create', [Admin\UserController::class, 'create'])->name('users.create');
         Route::post('students', [Admin\UserController::class, 'store'])->name('users.store');
         Route::get('students', [Admin\UserController::class, 'index'])->name('users.index');
+
+        // Backward-compatible aliases for older admin bookmarks and menu links.
+        // Both teacher URLs open the shared account list filtered to instructors.
+        Route::redirect('teachers', '/admin/students?role=instructor')->name('teachers.index');
+        Route::redirect('instructors', '/admin/students?role=instructor')->name('instructors.index');
         Route::get('students/{user}', [Admin\UserController::class, 'show'])->name('users.show');
         Route::get('students/{user}/id-card', [Admin\IdentityCardController::class, 'show'])->name('users.id-card');
         Route::get('students/{user}/edit', [Admin\UserController::class, 'edit'])->name('users.edit');
