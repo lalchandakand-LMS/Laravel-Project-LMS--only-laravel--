@@ -291,7 +291,7 @@ class LmsFlowTest extends TestCase
     {
         $admin = User::where('email', 'admin@lms.test')->firstOrFail();
 
-        $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('Revenue');
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('মোট আয়');
         $this->actingAs($admin)->get('/admin/categories')->assertOk();
         $this->actingAs($admin)->get('/admin/categories/create')->assertOk();
         $this->actingAs($admin)->post('/admin/categories', ['name' => 'Test Cat', 'is_active' => 1])
