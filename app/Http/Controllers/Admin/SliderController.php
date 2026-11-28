@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Slider;
+use App\Models\MediaAsset;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
@@ -122,7 +123,7 @@ class SliderController extends Controller
             'badge' => 'nullable|string|max:80',
             'title' => 'required|string|max:160',
             'subtitle' => 'nullable|string|max:255',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:4096',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:25600',
             'image_url' => 'nullable|url:http,https|max:2048',
             'button_text' => 'nullable|string|max:60',
             'button_url' => ['nullable', 'string', 'max:255', $this->safeNavigationTarget()],
@@ -132,6 +133,9 @@ class SliderController extends Controller
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('sliders', 'public');
+            if ($data['image']) {
+                MediaAsset::registerUpload('Slider banner: '.$data['title'], 'public', $data['image'], $request->file('image'), $request->user()->id);
+            }
             if (! $data['image']) {
                 throw ValidationException::withMessages(['image' => 'The slider image could not be stored. The previous image has been kept.']);
             }
