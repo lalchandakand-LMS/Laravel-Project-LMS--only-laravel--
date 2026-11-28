@@ -24,6 +24,9 @@ class LocaleSwitchTest extends TestCase
         $this->assertSame('আমার শিক্ষার্থী', __('My students'));
         $this->assertSame('শাখার শিক্ষার্থী', __('Branch students'));
         $this->assertSame('শিক্ষার্থী যোগ করুন', __('Add Student'));
+        $this->assertSame('মোবাইল নম্বর যাচাই', __('Mobile number verification'));
+        $this->assertSame('যোগাযোগ', __('Communication'));
+        $this->assertSame('স্বাগতম!', __('Welcome back!'));
     }
 
     public function test_selected_locale_is_applied_on_the_next_web_request(): void
