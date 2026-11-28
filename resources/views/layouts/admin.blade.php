@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-admin-preset="{{ \App\Models\Setting::get('admin_theme_preset', 'navy') }}">
+<html lang="{{ app()->getLocale() }}" data-admin-preset="{{ \App\Models\Setting::get('admin_theme_preset', 'navy') }}">
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}">
     <script>(function(){var t=localStorage.getItem('aec-admin-theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';})();</script>
