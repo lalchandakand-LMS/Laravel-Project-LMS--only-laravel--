@@ -156,7 +156,7 @@
                 <li><a class="hover:text-emerald-300" href="{{ route('ebooks.index') }}">{{ __('E-Books') }}</a></li>
                 <li><a class="hover:text-emerald-300" href="{{ route('about') }}">{{ __('About us') }}</a></li>
                 @foreach (\App\Models\MenuItem::publicNavigation('footer', 'desktop') as $footerItem)
-                    <li><a class="hover:text-emerald-300" href="{{ str_starts_with($footerItem->url, 'http') ? $footerItem->url : url($footerItem->url) }}" @if($footerItem->open_new_tab) target="_blank" rel="noopener noreferrer" @endif>{{ $footerItem->label }}</a></li>
+                    <li><a class="hover:text-emerald-300" href="{{ str_starts_with($footerItem->url, 'http') ? $footerItem->url : url($footerItem->url) }}" @if($footerItem->open_new_tab) target="_blank" rel="noopener noreferrer" @endif>{{ __($footerItem->label) }}</a></li>
                 @endforeach
             </ul>
         </div>
@@ -190,8 +190,8 @@
                     @endif
                 @endforeach
                 <span class="rounded-md border border-white/15 bg-white px-3 py-2 text-xs font-black italic text-blue-900">VISA <small class="ml-1 font-medium not-italic text-slate-500">{{ __('Coming soon') }}</small></span>
-                <span class="rounded-md border border-white/15 bg-white px-3 py-2 text-xs font-black text-slate-800">Mastercard <small class="ml-1 font-medium text-slate-500">Coming soon</small></span>
-                <span class="rounded-md border border-white/15 bg-white px-3 py-2 text-xs font-black text-emerald-700">SSLCommerz <small class="ml-1 font-medium text-slate-500">Coming soon</small></span>
+                <span class="rounded-md border border-white/15 bg-white px-3 py-2 text-xs font-black text-slate-800">Mastercard <small class="ml-1 font-medium text-slate-500">{{ __('Coming soon') }}</small></span>
+                <span class="rounded-md border border-white/15 bg-white px-3 py-2 text-xs font-black text-emerald-700">SSLCommerz <small class="ml-1 font-medium text-slate-500">{{ __('Coming soon') }}</small></span>
             </div>
         </div>
     </div>
