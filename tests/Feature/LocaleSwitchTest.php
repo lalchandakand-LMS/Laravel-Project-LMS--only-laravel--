@@ -8,6 +8,13 @@ use Tests\TestCase;
 
 class LocaleSwitchTest extends TestCase
 {
+    public function test_bangla_is_the_default_locale_when_no_language_is_selected(): void
+    {
+        Route::middleware('web')->get('/__test/default-locale', fn () => response(app()->getLocale()));
+
+        $this->get('/__test/default-locale')->assertOk()->assertSeeText('bn');
+    }
+
     public function test_selected_locale_is_applied_on_the_next_web_request(): void
     {
         Route::middleware('web')->get('/__test/current-locale', fn () => response(app()->getLocale()));
