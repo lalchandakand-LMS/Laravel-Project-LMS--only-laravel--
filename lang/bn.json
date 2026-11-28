@@ -315,5 +315,6 @@
   "Student": "শিক্ষার্থী",
   "Items": "পণ্য",
   "Total": "মোট",
-  "Status": "অবস্থা"
+  "Status": "অবস্থা",
+  "Keep going — you have :count course(s) in progress.": "চালিয়ে যান — আপনার :countটি কোর্স চলমান।"
 }
