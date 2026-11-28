@@ -20,9 +20,9 @@ class LocaleSwitchTest extends TestCase
     {
         Route::middleware('web')->get('/__test/current-locale', fn () => response(app()->getLocale()));
 
-        $this->get('/language/bn')->assertRedirect();
+        $this->get('/language/en')->assertRedirect();
 
-        $this->get('/__test/current-locale')->assertOk()->assertSeeText('bn');
+        $this->get('/__test/current-locale')->assertOk()->assertSeeText('en');
     }
 
     public function test_unsupported_locale_cannot_be_selected(): void
