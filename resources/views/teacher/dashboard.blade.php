@@ -11,7 +11,7 @@
 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
     @foreach ([
         [__('Courses'), $stats['courses'], 'orange'],
-        [__('Students'), $stats[__('students')], 'indigo'],
+        [__('Students'), $stats['students'], 'indigo'],
         [__('Active enrolments'), $stats['active'], 'sky'],
         [__('Revenue'), $cur.number_format($stats['revenue']), 'amber'],
     ] as [$label, $value, $tone])
