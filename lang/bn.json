@@ -317,5 +317,17 @@
   "Total": "মোট",
   "Status": "অবস্থা",
   "Keep going — you have :count course(s) in progress.": "চালিয়ে যান — আপনার :countটি কোর্স চলমান।",
-  "Pending orders:": "বকেয়া অর্ডার:"
+  "Pending orders:": "বকেয়া অর্ডার:",
+  "Mobile number verification": "মোবাইল নম্বর যাচাই",
+  "Verified on :date": ":date তারিখে যাচাই করা হয়েছে",
+  "Not verified yet · :phone": "এখনো যাচাই হয়নি · :phone",
+  "Add a mobile number in your profile first": "প্রথমে আপনার প্রোফাইলে মোবাইল নম্বর যোগ করুন",
+  "Verified": "যাচাইকৃত",
+  "Send OTP to saved mobile": "সংরক্ষিত নম্বরে OTP পাঠান",
+  "6-digit OTP": "৬ সংখ্যার OTP",
+  "Verify mobile": "মোবাইল নম্বর যাচাই করুন",
+  "Save your correct Bangladesh mobile number first. OTP expires in 5 minutes and allows up to 5 attempts.": "প্রথমে সঠিক বাংলাদেশি মোবাইল নম্বর সংরক্ষণ করুন। OTP ৫ মিনিট পর মেয়াদোত্তীর্ণ হবে এবং সর্বোচ্চ ৫ বার চেষ্টা করা যাবে।",
+  "Communication": "যোগাযোগ",
+  "Welcome back!": "স্বাগতম!",
+  "Your learning and progress at a glance.": "আপনার শেখা ও অগ্রগতির সংক্ষিপ্ত চিত্র।"
 }
