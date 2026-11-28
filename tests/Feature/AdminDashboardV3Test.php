@@ -21,17 +21,17 @@ class AdminDashboardV3Test extends TestCase
 
         $this->actingAs($admin)->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Total Students')
-            ->assertSee('Total Teachers')
-            ->assertSee('Total Courses')
-            ->assertSee('Total Batches')
-            ->assertSee('Analytics Overview')
-            ->assertSee('Course Progress')
-            ->assertSee('Live Class Now')
-            ->assertSee('Recent Activities')
-            ->assertSee('Upcoming Classes')
-            ->assertSee('Top Students')
-            ->assertSee('Quick Actions')
+            ->assertSee('মোট শিক্ষার্থী')
+            ->assertSee('মোট শিক্ষক')
+            ->assertSee('মোট কোর্স')
+            ->assertSee('মোট ব্যাচ')
+            ->assertSee('বিশ্লেষণের সারসংক্ষেপ')
+            ->assertSee('কোর্সের অগ্রগতি')
+            ->assertSee('এই মুহূর্তের লাইভ ক্লাস')
+            ->assertSee('সাম্প্রতিক কার্যক্রম')
+            ->assertSee('আসন্ন ক্লাস')
+            ->assertSee('সেরা শিক্ষার্থী')
+            ->assertSee('দ্রুত কাজ')
             ->assertSee('LMS v3.0');
     }
 
