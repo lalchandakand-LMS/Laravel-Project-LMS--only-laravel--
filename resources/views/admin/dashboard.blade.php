@@ -9,7 +9,7 @@
     $bannerButtonText = \App\Models\Setting::get('dashboard_banner_button_text', __('Manage courses'));
     $bannerButtonUrl = \App\Models\Setting::get('dashboard_banner_button_url') ?: route('admin.courses.index');
     $series = [
-        ['label' => __('Students'), 'values' => $analytics[__('students')], 'color' => '#2563eb'],
+        ['label' => __('Students'), 'values' => $analytics['students'], 'color' => '#2563eb'],
         ['label' => __('Enrollments'), 'values' => $analytics['enrollments'], 'color' => '#10b981'],
         ['label' => __('Course Views'), 'values' => $analytics['course_views'], 'color' => '#8b5cf6'],
     ];
