@@ -29,7 +29,7 @@
     <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
         <div class="mb-4 flex items-center justify-between">
             <h2 class="font-bold text-slate-800">{{ __('New enrolments (last 7 days)') }}</h2>
-            <span class="text-sm text-slate-600">Rating: <b>{{ $stats['rating'] }}</b> / 5</span>
+            <span class="text-sm text-slate-600">{{ __('Rating:') }} <b>{{ $stats['rating'] }}</b> / 5</span>
         </div>
         <div class="flex h-40 items-end gap-3">
             @php $max = max(1, $trend->max('count')); @endphp
@@ -54,7 +54,7 @@
                     <p class="text-xs text-slate-500">{{ $class->starts_at?->format('d M, h:i A') }} · {{ $class->platform }}</p>
                 </li>
             @empty
-                <li class="text-slate-500">Nothing scheduled. <a href="{{ route('admin.live-classes.create') }}" class="font-semibold text-orange-700">{{ __('Schedule one') }}</a>.</li>
+                <li class="text-slate-500">{{ __('Nothing scheduled.') }} <a href="{{ route('admin.live-classes.create') }}" class="font-semibold text-orange-700">{{ __('Schedule one') }}</a>.</li>
             @endforelse
         </ul>
         <a href="{{ route('admin.live-classes.index') }}" class="mt-4 inline-block text-sm font-bold text-orange-700">{{ __('Manage live classes →') }}</a>
