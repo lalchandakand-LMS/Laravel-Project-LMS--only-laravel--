@@ -412,5 +412,20 @@
   "Refunded": "ফেরত",
   "Pending": "বকেয়া",
   "Upcoming": "আসন্ন",
-  "Ongoing": "চলমান"
+  "Ongoing": "চলমান",
+  "+ New user": "+ নতুন ব্যবহারকারী",
+  "+ New course": "+ নতুন কোর্স",
+  "+ New batch": "+ নতুন ব্যাচ",
+  "+ New exam": "+ নতুন পরীক্ষা",
+  "+ Create order": "+ অর্ডার তৈরি করুন",
+  "+ New slide": "+ নতুন স্লাইড",
+  "Inactive": "নিষ্ক্রিয়",
+  "Suspended": "স্থগিত",
+  "Graduated": "স্নাতক সম্পন্ন",
+  "On leave": "ছুটিতে",
+  "Resigned": "পদত্যাগ করেছেন",
+  "Terminated": "চাকরিচ্যুত",
+  "Student:": "শিক্ষার্থী:",
+  "Employment:": "চাকরির অবস্থা:",
+  "Move batch to Recycle Bin? Existing enrollments will be kept.": "ব্যাচটি রিসাইকেল বিনে পাঠাবেন? বিদ্যমান ভর্তি অক্ষত থাকবে।"
 }
