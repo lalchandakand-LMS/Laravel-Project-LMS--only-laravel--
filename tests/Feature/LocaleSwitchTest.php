@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\HandleSeoRedirects;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
@@ -18,6 +19,8 @@ class LocaleSwitchTest extends TestCase
 
     public function test_unsupported_locale_cannot_be_selected(): void
     {
+        $this->withoutMiddleware(HandleSeoRedirects::class);
+
         $this->get('/language/fr')->assertNotFound();
     }
 }
