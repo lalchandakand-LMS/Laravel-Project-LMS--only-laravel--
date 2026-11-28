@@ -52,7 +52,7 @@
     @else
         <h2 class="text-2xl font-extrabold">Hello, {{ auth()->user()->name }}</h2>
         @if ($stats['in_progress'] > 0)
-            <p class="mt-1 text-slate-300">Keep going — you're {{ $stats['in_progress'] }} {{ __('course(s) in progress.') }}</p>
+            <p class="mt-1 text-slate-300">{{ __('Keep going — you have :count course(s) in progress.', ['count' => $stats['in_progress']]) }}</p>
         @else
             <p class="mt-1 text-slate-300">{{ __('No courses in progress yet. Browse the course catalog to choose your first course.') }}</p>
             <a href="{{ route('courses.index') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-orange-400 px-5 py-2.5 font-bold text-slate-950 hover:bg-orange-300">{{ __('Browse courses →') }}</a>
