@@ -1,6 +1,6 @@
 @extends('layouts.admin')
-@section('title', __(__('Admin Dashboard')))
-@section('heading', __(__('Dashboard')))
+@section('title', __('Admin Dashboard'))
+@section('heading', __('Dashboard'))
 @section('content')
 @php
     $brandPrimary = \App\Models\Setting::get('dashboard_primary_color', '#2563eb');
