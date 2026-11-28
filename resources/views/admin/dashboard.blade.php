@@ -40,7 +40,7 @@
             <a href="{{ $bannerButtonUrl }}" class="rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-blue-800 shadow-lg transition hover:bg-cyan-50">{{ $bannerButtonText ?: __('Manage courses') }} <span aria-hidden="true">→</span></a>
             <a href="{{ route('admin.users.create') }}" class="rounded-xl border border-white/50 bg-white/10 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/20">{{ __('Add a Student') }}</a>
         </div>
-        <p class="mt-4 text-xs font-semibold text-cyan-100">Total Revenue: <span class="font-black text-white">৳{{ number_format($stats['revenue'], 0) }}</span> · Pending orders: {{ number_format($stats['pending_orders']) }}</p>
+        <p class="mt-4 text-xs font-semibold text-cyan-100">{{ __('Total Revenue:') }} <span class="font-black text-white">৳{{ number_format($stats['revenue'], 0) }}</span> · {{ __('Pending orders:') }} {{ number_format($stats['pending_orders']) }}</p>
     </div>
 </section>
 @endif
