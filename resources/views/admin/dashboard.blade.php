@@ -19,7 +19,7 @@
         number_format(42 + ($i * (536 / max(1, count($values) - 1))), 1, '.', '').','.number_format(158 - (($value / $chartMax) * 125), 1, '.', '')
     )->implode(' ');
     $kpis = [
-        ['key' => __('students'), 'label' => __('Total Students'), 'value' => $stats[__('students')], 'icon' => '♟', 'gradient' => 'from-blue-600 to-cyan-500'],
+        ['key' => 'students', 'label' => __('Total Students'), 'value' => $stats['students'], 'icon' => '♟', 'gradient' => 'from-blue-600 to-cyan-500'],
         ['key' => 'teachers', 'label' => __('Total Teachers'), 'value' => $stats['teachers'], 'icon' => '✦', 'gradient' => 'from-emerald-600 to-teal-400'],
         ['key' => 'courses', 'label' => __('Total Courses'), 'value' => $stats['courses'], 'icon' => '▣', 'gradient' => 'from-violet-600 to-fuchsia-500'],
         ['key' => 'batches', 'label' => __('Total Batches'), 'value' => $stats['batches'], 'icon' => '▦', 'gradient' => 'from-orange-500 to-amber-400'],
