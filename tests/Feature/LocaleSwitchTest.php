@@ -16,6 +16,16 @@ class LocaleSwitchTest extends TestCase
         $this->assertSame('অনলাইন কোর্স', __('Online Course'));
     }
 
+    public function test_role_dashboard_labels_have_bengali_translations(): void
+    {
+        $this->assertSame('শিক্ষক', __('Teacher'));
+        $this->assertSame('অভিভাবক', __('Guardian'));
+        $this->assertSame('শাখা ব্যবস্থাপক', __('Branch Manager'));
+        $this->assertSame('আমার শিক্ষার্থী', __('My students'));
+        $this->assertSame('শাখার শিক্ষার্থী', __('Branch students'));
+        $this->assertSame('শিক্ষার্থী যোগ করুন', __('Add Student'));
+    }
+
     public function test_selected_locale_is_applied_on_the_next_web_request(): void
     {
         Route::middleware('web')->get('/__test/current-locale', fn () => response(app()->getLocale()));
