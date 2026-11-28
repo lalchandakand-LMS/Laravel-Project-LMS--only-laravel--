@@ -40,7 +40,7 @@
                     <td class="px-5 py-3 font-semibold">৳{{ number_format($course->final_price) }}</td>
                     <td class="px-5 py-3">
                         <span class="rounded-full px-2 py-0.5 text-xs font-bold {{ $course->is_published ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500' }}">
-                            {{ $course->is_published ? 'Published' : 'Draft' }}
+                            {{ $course->is_published ? __('Published') : __('Draft') }}
                         </span>
                     </td>
                     <td class="px-5 py-3 text-right">
