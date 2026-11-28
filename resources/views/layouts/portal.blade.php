@@ -78,7 +78,7 @@
         ],
     ];
     $menu  = $menus[$role] ?? $menus['instructor'];
-    $label = \App\Models\User::ROLES[$role] ?? ucfirst($role);
+    $label = match ($role) { 'instructor' => __('Teacher'), 'guardian' => __('Guardian'), 'branch_manager' => __('Branch Manager'), 'admin' => __('Admin'), default => ucfirst($role) };
 @endphp
 
 <div class="flex min-h-screen">
