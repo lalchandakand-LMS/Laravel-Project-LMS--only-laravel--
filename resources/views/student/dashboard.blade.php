@@ -61,7 +61,7 @@
     @if ($continueCourse && ! auth()->user()->isAdmin())
         <a href="{{ route('student.learn', $continueCourse->course->slug) }}"
            class="mt-5 inline-flex items-center gap-2 rounded-xl bg-orange-400 px-5 py-2.5 font-bold text-slate-950 hover:bg-orange-300">
-            Continue: {{ Str::limit($continueCourse->course->title, 32) }} →
+            {{ __('Continue: :course →', ['course' => Str::limit($continueCourse->course->title, 32)]) }}
         </a>
     @endif
 </div>
@@ -88,7 +88,7 @@
         <div>
             <p class="text-xs font-bold uppercase tracking-wide text-violet-700">{{ __('Your learning rewards') }}</p>
             <p class="mt-1 text-2xl font-black text-slate-900">{{ number_format($gamification['xp']) }} XP</p>
-            <p class="text-sm text-slate-600">Level {{ __('Level :level · :streak day learning streak · :badges badges unlocked', ['level' => $gamification['level'], 'streak' => $gamification['streak_days'], 'badges' => $gamification['unlocked_badges']]) }}</p>
+            <p class="text-sm text-slate-600">{{ __('Level :level · :streak day learning streak · :badges badges unlocked', ['level' => $gamification['level'], 'streak' => $gamification['streak_days'], 'badges' => $gamification['unlocked_badges']]) }}</p>
         </div>
         <div class="min-w-48 flex-1 sm:max-w-xs">
             <div class="flex justify-between text-xs font-semibold text-violet-800"><span>{{ __('Level progress') }}</span><span>{{ $gamification['level_progress'] }}/100 XP</span></div>
@@ -132,7 +132,7 @@
                 @endif
             @empty
                 <p class="rounded-xl bg-slate-50 p-6 text-center text-sm text-slate-600">
-                    You are not enrolled in any course yet.
+                    {{ __('You are not enrolled in any course yet.') }}
                     <a href="{{ route('courses.index') }}" class="font-semibold text-orange-700 underline">{{ __('Browse courses') }}</a>
                 </p>
             @endforelse
