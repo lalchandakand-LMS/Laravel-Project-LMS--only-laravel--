@@ -59,7 +59,7 @@ class RolesAndOrganisationTest extends TestCase
 
         $course = $teacher->courses()->firstOrFail();
 
-        $this->actingAs($teacher)->get(route('teacher.dashboard'))->assertOk()->assertSee('Courses');
+        $this->actingAs($teacher)->get(route('teacher.dashboard'))->assertOk()->assertSee('কোর্সসমূহ');
         $this->actingAs($teacher)->get(route('teacher.courses'))
             ->assertOk()
             ->assertSee($course->title);
