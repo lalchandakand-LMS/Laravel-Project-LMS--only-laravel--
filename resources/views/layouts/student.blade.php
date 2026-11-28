@@ -110,8 +110,8 @@
             @foreach ($nav as [$route, $label, $icon])
                 <a href="{{ route($route) }}" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">{{ $icon }} {{ $label }}</a>
             @endforeach
-            <a href="{{ route('courses.index') }}" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700">🔎 Browse courses</a>
-            <form method="POST" action="{{ route('logout') }}">@csrf<button class="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-rose-600">🚪 Log out</button></form>
+            <a href="{{ route('courses.index') }}" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700">🔎 {{ __('Browse courses') }}</a>
+            <form method="POST" action="{{ route('logout') }}">@csrf<button class="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-rose-600">🚪 {{ __('Log out') }}</button></form>
         </nav>
         <main class="role-main flex-1 p-4 sm:p-6 lg:p-7">
             @include('partials.flash')
