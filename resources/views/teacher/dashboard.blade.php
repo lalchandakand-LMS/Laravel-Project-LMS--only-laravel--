@@ -1,6 +1,6 @@
 @extends('layouts.portal')
-@section('title', __(__('Teacher dashboard')))
-@section('heading', __(__('Assalamu alaikum, :name'), ['name' => auth()->user()->name]))
+@section('title', __('Teacher dashboard'))
+@section('heading', __('Assalamu alaikum, :name', ['name' => auth()->user()->name]))
 @section('content')
 @include('partials.dashboard-banner')
 @include('partials.phone-verification')
