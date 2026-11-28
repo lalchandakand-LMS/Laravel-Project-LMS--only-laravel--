@@ -14,7 +14,7 @@
 @if (\App\Models\Setting::get('dashboard_widget_branch_stats', '1') === '1')
 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
     @foreach ([
-        [__('Students'), $stats[__('students')]],
+        [__('Students'), $stats['students']],
         [__('Teachers'), $stats['teachers']],
         [__('Enrolments'), $stats['enrollments']],
         [__('Collected'), $cur.number_format($stats['revenue'])],
