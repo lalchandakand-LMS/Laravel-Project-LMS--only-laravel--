@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-admin-preset="{{ \App\Models\Setting::get('admin_theme_preset', 'navy') }}">
+<html lang="{{ app()->getLocale() }}" data-admin-preset="{{ \App\Models\Setting::get('admin_theme_preset', 'navy') }}">
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}">
     <script>(function(){var t=localStorage.getItem('aec-admin-theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';})();</script>
@@ -46,30 +46,30 @@
             </a>
             <span class="sidebar-version rounded-full border border-cyan-300/30 bg-cyan-300/10 px-2 py-1 text-[9px] font-black tracking-wider text-cyan-200">v3.0</span>
         </div>
-        <div class="sidebar-label mx-1 mt-4 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-blue-200">Workspace navigation</div>
+        <div class="sidebar-label mx-1 mt-4 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-blue-200">{{ __('Workspace navigation') }}</div>
         <nav class="mt-3 min-h-0 flex-1 space-y-1 overflow-y-auto pr-1 text-sm">
             @php($menu = [
-                ['admin.dashboard','Dashboard','▦','admin.dashboard'],
-                ['admin.users.index','শিক্ষার্থী','♟','admin.users.*','role=student'],
-                ['admin.users.index','শিক্ষকবৃন্দ','✦','admin.users.*','role=instructor'],
-                ['admin.courses.index','Courses','▣','admin.courses.*'],
-                ['admin.batches.index','Batches','▤','admin.batches.*'],
-                ['admin.exams.index','Exams','✎','admin.exams.*'],
-                ['admin.attendance.index','Attendance','◷','admin.attendance.*'],
-                ['admin.orders.index','Payments','৳','admin.orders.*'],
-                ['admin.products.index','Physical Products','▣','admin.products.*'],
-                ['admin.certificates.index','Certificates','✧','admin.certificates.*'],
-                ['admin.reports.index','Reports','▥','admin.reports.*'],
-                ['messages.index','Messages','✉','messages.*'],
-                ['admin.marketing.dashboard','Marketing Dashboard','▦','admin.marketing.dashboard'],
-                ['admin.marketing.leads.index','Marketing Leads','♧','admin.marketing.leads.*'],
-                ['admin.marketing.campaigns.index','Campaigns','◉','admin.marketing.campaigns.*'],
-                ['admin.marketing.newsletter.index','Newsletter','✉','admin.marketing.newsletter.*'],
-                ['admin.marketing.newsletter.campaigns','Newsletter Campaigns','✉','admin.marketing.newsletter.campaigns'],
-                ['admin.marketing.popup.edit','Marketing Popup','▣','admin.marketing.popup.*'],
-                ['admin.seo.index','SEO & Marketing','⌕','admin.seo.*'],
-                ['admin.seo.redirects.index','SEO Redirects','↪','admin.seo.redirects.*'],
-                ['admin.settings.index','Settings','⚙','admin.settings.*'],
+                ['admin.dashboard',__('Dashboard'),'▦','admin.dashboard'],
+                ['admin.users.index',__('Students'),'♟','admin.users.*','role=student'],
+                ['admin.users.index',__('Teachers'),'✦','admin.users.*','role=instructor'],
+                ['admin.courses.index',__('Courses'),'▣','admin.courses.*'],
+                ['admin.batches.index',__('Batches'),'▤','admin.batches.*'],
+                ['admin.exams.index',__('Exams'),'✎','admin.exams.*'],
+                ['admin.attendance.index',__('Attendance'),'◷','admin.attendance.*'],
+                ['admin.orders.index',__('Payments'),'৳','admin.orders.*'],
+                ['admin.products.index',__('Physical Products'),'▣','admin.products.*'],
+                ['admin.certificates.index',__('Certificates'),'✧','admin.certificates.*'],
+                ['admin.reports.index',__('Reports'),'▥','admin.reports.*'],
+                ['messages.index',__('Messages'),'✉','messages.*'],
+                ['admin.marketing.dashboard',__('Marketing Dashboard'),'▦','admin.marketing.dashboard'],
+                ['admin.marketing.leads.index',__('Marketing Leads'),'♧','admin.marketing.leads.*'],
+                ['admin.marketing.campaigns.index',__('Campaigns'),'◉','admin.marketing.campaigns.*'],
+                ['admin.marketing.newsletter.index',__('Newsletter'),'✉','admin.marketing.newsletter.*'],
+                ['admin.marketing.newsletter.campaigns',__('Newsletter Campaigns'),'✉','admin.marketing.newsletter.campaigns'],
+                ['admin.marketing.popup.edit',__('Marketing Popup'),'▣','admin.marketing.popup.*'],
+                ['admin.seo.index',__('SEO & Marketing'),'⌕','admin.seo.*'],
+                ['admin.seo.redirects.index',__('SEO Redirects'),'↪','admin.seo.redirects.*'],
+                ['admin.settings.index',__('Settings'),'⚙','admin.settings.*'],
             ])
             @foreach($menu as $item)
                 @php($routeName = $item[0])
@@ -79,7 +79,7 @@
                 <a href="{{ route($routeName, isset($item[4]) ? ['role' => str_replace('role=', '', $item[4])] : []) }}" class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 font-semibold {{ $isActive ? 'text-white' : 'text-blue-100' }}" @if($isActive) aria-current="page" @endif>
                     <span class="nav-icon grid h-6 w-6 shrink-0 place-items-center text-lg">{{ $item[2] }}</span>
                     <span class="sidebar-label flex-1">{{ $item[1] }}</span>
-                    @if($item[1] === 'Messages')
+                    @if($routeName === 'messages.index')
                         <span data-unread-badge="messages" class="sidebar-label {{ auth()->user()->receivedMessages()->whereNull('read_at')->count() ? '' : 'hidden' }} rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-black text-white">{{ auth()->user()->receivedMessages()->whereNull('read_at')->count() }}</span>
                     @endif
                 </a>
@@ -87,33 +87,33 @@
         </nav>
         @if (\App\Models\Setting::get('admin_sidebar_promo_enabled', '1') === '1')
         <div class="sidebar-promo mt-4 rounded-2xl border border-cyan-300/20 bg-gradient-to-br from-blue-500/25 to-cyan-400/10 p-4 shadow-lg">
-            <div class="flex items-center gap-2"><span class="grid h-8 w-8 place-items-center rounded-lg bg-cyan-300/15 text-lg text-cyan-200">✦</span><span class="text-xs font-extrabold text-white">{{ \App\Models\Setting::get('admin_sidebar_promo_title', 'Grow your academy') }}</span></div>
-            <p class="mt-2 text-[11px] leading-5 text-blue-100/80">{{ \App\Models\Setting::get('admin_sidebar_promo_body', 'Keep your courses, learners and live classes moving forward.') }}</p>
-            <a href="{{ \App\Models\Setting::get('admin_sidebar_promo_url', route('admin.settings.index')) }}" class="mt-3 inline-flex rounded-lg bg-cyan-300 px-3 py-2 text-[10px] font-black text-blue-950 hover:bg-cyan-200">{{ \App\Models\Setting::get('admin_sidebar_promo_button', 'Explore settings') }} →</a>
+            <div class="flex items-center gap-2"><span class="grid h-8 w-8 place-items-center rounded-lg bg-cyan-300/15 text-lg text-cyan-200">✦</span><span class="text-xs font-extrabold text-white">{{ \App\Models\Setting::get('admin_sidebar_promo_title', __('Grow your academy')) }}</span></div>
+            <p class="mt-2 text-[11px] leading-5 text-blue-100/80">{{ \App\Models\Setting::get('admin_sidebar_promo_body', __('Keep your courses, learners and live classes moving forward.')) }}</p>
+            <a href="{{ \App\Models\Setting::get('admin_sidebar_promo_url', route('admin.settings.index')) }}" class="mt-3 inline-flex rounded-lg bg-cyan-300 px-3 py-2 text-[10px] font-black text-blue-950 hover:bg-cyan-200">{{ \App\Models\Setting::get('admin_sidebar_promo_button', __('Explore settings')) }} →</a>
         </div>
         @endif
         <div class="mt-4 border-t border-white/10 pt-3">
-            <a href="{{ route('home') }}" class="nav-link flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-blue-100"><span class="nav-icon">↗</span><span class="sidebar-label">View website</span></a>
-            <form method="POST" action="{{ route('logout') }}">@csrf<button class="nav-link flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-bold text-rose-300"><span class="nav-icon">⇥</span><span class="sidebar-label">Logout</span></button></form>
+            <a href="{{ route('home') }}" class="nav-link flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-blue-100"><span class="nav-icon">↗</span><span class="sidebar-label">{{ __('View website') }}</span></a>
+            <form method="POST" action="{{ route('logout') }}">@csrf<button class="nav-link flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-bold text-rose-300"><span class="nav-icon">⇥</span><span class="sidebar-label">{{ __('Log out') }}</span></button></form>
         </div>
     </aside>
 
     <div class="flex min-w-0 flex-1 flex-col">
         <header class="sticky top-0 z-30 flex min-h-[68px] items-center gap-3 border-b border-slate-200/80 bg-white/90 px-3 py-3 shadow-sm backdrop-blur-xl sm:px-5">
-            <button id="sidebar-toggle" type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-lg text-slate-700 shadow-sm hover:bg-slate-50" aria-label="Toggle sidebar" aria-controls="admin-sidebar" aria-expanded="false">☰</button>
-            <div class="hidden min-w-0 sm:block"><h1 class="text-base font-black text-slate-900">@yield('heading', 'Dashboard')</h1><p class="text-[10px] text-slate-400">Alom's English Center · Administration</p></div>
+            <button id="sidebar-toggle" type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-lg text-slate-700 shadow-sm hover:bg-slate-50" aria-label="{{ __('Toggle sidebar') }}" aria-controls="admin-sidebar" aria-expanded="false">☰</button>
+            <div class="hidden min-w-0 sm:block"><h1 class="text-base font-black text-slate-900">@yield('heading', __('Dashboard'))</h1><p class="text-[10px] text-slate-400">Alom's English Center · {{ __('Administration') }}</p></div>
             <div class="relative ml-1 min-w-0 flex-1 sm:ml-4 sm:max-w-xl">
-                <label for="admin-global-search" class="sr-only">Global search</label>
-                <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus-within:border-blue-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-100"><span class="text-slate-400">⌕</span><input id="admin-global-search" type="search" autocomplete="off" placeholder="Search students, courses, teachers..." class="w-full min-w-0 border-0 bg-transparent p-0 text-xs text-slate-700 outline-none focus:ring-0"></div>
+                <label for="admin-global-search" class="sr-only">{{ __('Global search') }}</label>
+                <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus-within:border-blue-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-100"><span class="text-slate-400">⌕</span><input id="admin-global-search" type="search" autocomplete="off" placeholder="{{ __('Search students, courses, teachers...') }}" class="w-full min-w-0 border-0 bg-transparent p-0 text-xs text-slate-700 outline-none focus:ring-0"></div>
                 <div id="admin-search-results" class="absolute left-0 right-0 top-full z-50 mt-2 hidden rounded-xl border border-slate-200 bg-white p-2 shadow-2xl"></div>
             </div>
             <div class="ml-auto flex shrink-0 items-center gap-2"><div class="hidden lg:block">@yield('actions')</div>
-                <a href="{{ route('notifications.index') }}" class="relative grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-lg text-slate-600 hover:bg-slate-50" aria-label="Notifications">🔔<span data-unread-badge="notifications" class="{{ auth()->user()->unreadNotifications()->count() ? '' : 'hidden' }} absolute -right-1 -top-1 min-w-4 rounded-full bg-rose-500 px-1 text-center text-[9px] font-black text-white">{{ auth()->user()->unreadNotifications()->count() }}</span></a>
-                <a href="{{ route('messages.index') }}" class="relative hidden h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-lg text-slate-600 hover:bg-slate-50 sm:grid" aria-label="Messages">✉<span data-unread-badge="messages" class="{{ auth()->user()->receivedMessages()->whereNull('read_at')->count() ? '' : 'hidden' }} absolute -right-1 -top-1 min-w-4 rounded-full bg-rose-500 px-1 text-center text-[9px] font-black text-white">{{ auth()->user()->receivedMessages()->whereNull('read_at')->count() }}</span></a>
-                <button id="admin-fullscreen" type="button" class="hidden h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-lg text-slate-600 hover:bg-slate-50 md:grid" aria-label="Toggle full screen">⛶</button>
+                <a href="{{ route('notifications.index') }}" class="relative grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-lg text-slate-600 hover:bg-slate-50" aria-label="{{ __('Notifications') }}">🔔<span data-unread-badge="notifications" class="{{ auth()->user()->unreadNotifications()->count() ? '' : 'hidden' }} absolute -right-1 -top-1 min-w-4 rounded-full bg-rose-500 px-1 text-center text-[9px] font-black text-white">{{ auth()->user()->unreadNotifications()->count() }}</span></a>
+                <a href="{{ route('messages.index') }}" class="relative hidden h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-lg text-slate-600 hover:bg-slate-50 sm:grid" aria-label="{{ __('Messages') }}">✉<span data-unread-badge="messages" class="{{ auth()->user()->receivedMessages()->whereNull('read_at')->count() ? '' : 'hidden' }} absolute -right-1 -top-1 min-w-4 rounded-full bg-rose-500 px-1 text-center text-[9px] font-black text-white">{{ auth()->user()->receivedMessages()->whereNull('read_at')->count() }}</span></a>
+                <button id="admin-fullscreen" type="button" class="hidden h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-lg text-slate-600 hover:bg-slate-50 md:grid" aria-label="{{ __('Toggle full screen') }}">⛶</button>
                 <details class="relative">
                     <summary class="flex cursor-pointer list-none items-center gap-2 rounded-xl border border-slate-200 bg-white p-1.5 pr-3 hover:bg-slate-50"><img src="{{ auth()->user()->avatarUrl() }}" alt="" class="h-8 w-8 rounded-lg object-cover"><span class="hidden max-w-28 truncate text-xs font-bold text-slate-700 md:block">{{ auth()->user()->name }}</span><span class="text-[10px] text-slate-400">⌄</span></summary>
-                    <div class="absolute right-0 top-full z-50 mt-2 w-52 rounded-xl border border-slate-200 bg-white p-2 text-sm shadow-xl"><div class="border-b border-slate-100 px-3 py-2"><b class="block truncate text-slate-800">{{ auth()->user()->name }}</b><span class="text-[10px] text-slate-400">{{ auth()->user()->roleLabel() }}</span></div><a href="{{ route('student.profile') }}" class="block rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">My profile</a><label for="admin-theme" class="block px-3 pt-2 text-[10px] font-bold uppercase text-slate-400">Appearance</label><select id="admin-theme" class="m-2 w-[calc(100%-1rem)] rounded-lg border border-slate-200 px-2 py-1.5 text-xs"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+                    <div class="absolute right-0 top-full z-50 mt-2 w-52 rounded-xl border border-slate-200 bg-white p-2 text-sm shadow-xl"><div class="border-b border-slate-100 px-3 py-2"><b class="block truncate text-slate-800">{{ auth()->user()->name }}</b><span class="text-[10px] text-slate-400">{{ auth()->user()->roleLabel() }}</span></div><a href="{{ route('student.profile') }}" class="block rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">{{ __('My profile') }}</a><label for="admin-theme" class="block px-3 pt-2 text-[10px] font-bold uppercase text-slate-400">{{ __('Appearance') }}</label><select id="admin-theme" class="m-2 w-[calc(100%-1rem)] rounded-lg border border-slate-200 px-2 py-1.5 text-xs"><option value="system">{{ __('System') }}</option><option value="light">{{ __('Light') }}</option><option value="dark">{{ __('Dark') }}</option></select></div>
                 </details>
             </div>
         </header>
@@ -138,7 +138,7 @@
  const theme=document.getElementById('admin-theme');if(theme){const saved=localStorage.getItem('aec-admin-theme')||'system';theme.value=saved;function apply(value){const dark=value==='dark'||(value==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';}theme.addEventListener('change',function(){localStorage.setItem('aec-admin-theme',this.value);apply(this.value);});apply(saved);}
  const full=document.getElementById('admin-fullscreen');if(full)full.addEventListener('click',()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();}else{document.exitFullscreen?.();}});
  const search=document.getElementById('admin-global-search'),results=document.getElementById('admin-search-results');let debounce;
- if(search&&results){search.addEventListener('input',function(){clearTimeout(debounce);const q=this.value.trim();if(q.length<2){results.classList.add('hidden');results.innerHTML='';return;}debounce=setTimeout(async()=>{try{const url=new URL(@json(route('admin.search')),window.location.origin);url.searchParams.set('q',q);const response=await fetch(url,{headers:{'Accept':'application/json'},credentials:'same-origin'});if(!response.ok)throw new Error('Search failed');const data=await response.json();results.innerHTML='';if(!data.results.length){results.innerHTML='<p class="px-3 py-4 text-xs text-slate-400">No matches found.</p>';}else{data.results.forEach(item=>{const a=document.createElement('a');a.href=item.url;a.className='flex items-center justify-between rounded-lg px-3 py-2 text-xs hover:bg-slate-50';const label=document.createElement('span');label.textContent=item.label;label.className='font-semibold text-slate-700';const type=document.createElement('span');type.textContent=item.type;type.className='text-[10px] text-slate-400';a.append(label,type);results.append(a);});}results.classList.remove('hidden');}catch(e){results.classList.add('hidden');}},220);});
+ if(search&&results){search.addEventListener('input',function(){clearTimeout(debounce);const q=this.value.trim();if(q.length<2){results.classList.add('hidden');results.innerHTML='';return;}debounce=setTimeout(async()=>{try{const url=new URL(@json(route('admin.search')),window.location.origin);url.searchParams.set('q',q);const response=await fetch(url,{headers:{'Accept':'application/json'},credentials:'same-origin'});if(!response.ok)throw new Error('Search failed');const data=await response.json();results.innerHTML='';if(!data.results.length){results.innerHTML='<p class="px-3 py-4 text-xs text-slate-400">'+@json(__('No matches found.'))+'</p>';}else{data.results.forEach(item=>{const a=document.createElement('a');a.href=item.url;a.className='flex items-center justify-between rounded-lg px-3 py-2 text-xs hover:bg-slate-50';const label=document.createElement('span');label.textContent=item.label;label.className='font-semibold text-slate-700';const type=document.createElement('span');type.textContent=item.type;type.className='text-[10px] text-slate-400';a.append(label,type);results.append(a);});}results.classList.remove('hidden');}catch(e){results.classList.add('hidden');}},220);});
  document.addEventListener('click',e=>{if(!results.contains(e.target)&&e.target!==search)results.classList.add('hidden');});}
  const endpoint=@json(route('communication.unread-counts'));async function refreshCounts(){try{const response=await fetch(endpoint,{headers:{'Accept':'application/json'},credentials:'same-origin'});if(!response.ok)return;const counts=await response.json();document.querySelectorAll('[data-unread-badge]').forEach(b=>{const count=Number(counts[b.dataset.unreadBadge]||0);b.textContent=count>99?'99+':String(count);b.classList.toggle('hidden',count<1);});}catch(e){}}
  window.setInterval(refreshCounts,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCounts();});
