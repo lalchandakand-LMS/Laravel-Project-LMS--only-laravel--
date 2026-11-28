@@ -1,10 +1,10 @@
 @extends('layouts.portal')
-@section('title', 'Branch dashboard')
+@section('title', __(__('Branch dashboard')))
 @section('heading', $branch->name)
 @section('content')
 @include('partials.dashboard-banner')
 @include('partials.phone-verification')
-@if(auth()->user()->isBranchManager())<div class="mb-5"><a href="{{ route('branch.id-card') }}" class="inline-flex rounded-xl border border-orange-600 px-4 py-2.5 text-sm font-bold text-orange-700">Branch manager ID card</a></div>@endif
+@if(auth()->user()->isBranchManager())<div class="mb-5"><a href="{{ route('branch.id-card') }}" class="inline-flex rounded-xl border border-orange-600 px-4 py-2.5 text-sm font-bold text-orange-700">{{ __('Branch manager ID card') }}</a></div>@endif
 @php $cur = \App\Models\Setting::get('currency', '৳'); @endphp
 
 <p class="-mt-2 mb-4 text-sm text-slate-600">
@@ -14,11 +14,11 @@
 @if (\App\Models\Setting::get('dashboard_widget_branch_stats', '1') === '1')
 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
     @foreach ([
-        ['Students', $stats['students']],
-        ['Teachers', $stats['teachers']],
-        ['Enrolments', $stats['enrollments']],
-        ['Collected', $cur.number_format($stats['revenue'])],
-        ['Due', $cur.number_format($stats['pending'])],
+        [__('Students'), $stats[__('students')]],
+        [__('Teachers'), $stats['teachers']],
+        [__('Enrolments'), $stats['enrollments']],
+        [__('Collected'), $cur.number_format($stats['revenue'])],
+        [__('Due'), $cur.number_format($stats['pending'])],
     ] as [$label, $value])
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ $label }}</p>
@@ -31,7 +31,7 @@
 <div class="mt-5 grid gap-5 lg:grid-cols-3">
 @if (\App\Models\Setting::get('dashboard_widget_branch_collection', '1') === '1')
     <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
-        <h2 class="mb-4 font-bold text-slate-800">Branch collection (6 months)</h2>
+        <h2 class="mb-4 font-bold text-slate-800">{{ __('Branch collection (6 months)') }}</h2>
         @php $max = max(1, $months->max('amount')); @endphp
         <div class="flex h-44 items-end gap-4">
             @foreach ($months as $month)
@@ -47,7 +47,7 @@
 
 @if (\App\Models\Setting::get('dashboard_widget_branch_courses', '1') === '1')
 <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 class="mb-3 font-bold text-slate-800">Top courses</h2>
+        <h2 class="mb-3 font-bold text-slate-800">{{ __('Top courses') }}</h2>
         <ul class="divide-y divide-slate-100 text-sm">
             @forelse ($topCourses as $row)
                 <li class="py-2.5">
@@ -55,7 +55,7 @@
                     <p class="text-xs text-slate-500">{{ $row->total }} enrolments · {{ $cur }}{{ number_format($row->revenue) }}</p>
                 </li>
             @empty
-                <li class="py-3 text-slate-500">No enrolments in this branch yet.</li>
+                <li class="py-3 text-slate-500">{{ __('No enrolments in this branch yet.') }}</li>
             @endforelse
         </ul>
     </div>
@@ -67,8 +67,8 @@
     @if (\App\Models\Setting::get('dashboard_widget_branch_students', '1') === '1')
     <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 <div class="mb-3 flex items-center justify-between">
-            <h2 class="font-bold text-slate-800">New students</h2>
-            <a href="{{ route('branch.students') }}" class="text-sm font-bold text-orange-700">All →</a>
+            <h2 class="font-bold text-slate-800">{{ __('New students') }}</h2>
+            <a href="{{ route('branch.students') }}" class="text-sm font-bold text-orange-700">{{ __('All →') }}</a>
         </div>
 
         <ul class="divide-y divide-slate-100 text-sm">
@@ -79,10 +79,10 @@
                         <p class="truncate font-semibold text-slate-800">{{ $student->name }}</p>
                         <p class="truncate text-xs text-slate-500">{{ $student->phone ?: $student->email }}</p>
                     </div>
-                    <a href="{{ route('branch.students.show', $student) }}" class="ml-auto text-xs font-bold text-orange-700">View</a>
+                    <a href="{{ route('branch.students.show', $student) }}" class="ml-auto text-xs font-bold text-orange-700">{{ __('View') }}</a>
                 </li>
             @empty
-                <li class="py-3 text-slate-500">No students assigned to this branch.</li>
+                <li class="py-3 text-slate-500">{{ __('No students assigned to this branch.') }}</li>
             @endforelse
         </ul>
     </div>
@@ -91,8 +91,8 @@
     @if (\App\Models\Setting::get('dashboard_widget_branch_orders', '1') === '1')
     <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 <div class="mb-3 flex items-center justify-between">
-            <h2 class="font-bold text-slate-800">Recent orders</h2>
-            <a href="{{ route('branch.revenue') }}" class="text-sm font-bold text-orange-700">Revenue →</a>
+            <h2 class="font-bold text-slate-800">{{ __('Recent orders') }}</h2>
+            <a href="{{ route('branch.revenue') }}" class="text-sm font-bold text-orange-700">{{ __('Revenue →') }}</a>
         </div>
 
         <ul class="divide-y divide-slate-100 text-sm">
@@ -105,7 +105,7 @@
                     <span class="font-bold text-slate-800">{{ $cur }}{{ number_format($order->total) }}</span>
                 </li>
             @empty
-                <li class="py-3 text-slate-500">No orders yet.</li>
+                <li class="py-3 text-slate-500">{{ __('No orders yet.') }}</li>
             @endforelse
         </ul>
     </div>
