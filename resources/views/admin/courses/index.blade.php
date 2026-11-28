@@ -1,27 +1,27 @@
 @extends('layouts.admin')
-@section('title', 'Courses')
-@section('heading', 'Courses')
+@section('title', __('Courses'))
+@section('heading', __('Courses'))
 @section('actions')
-    <a href="{{ route('admin.courses.create') }}" class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white">+ New course</a>
+    <a href="{{ route('admin.courses.create') }}" class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white">{{ __('+ New course') }}</a>
 @endsection
 @section('content')
 <form method="GET" class="mb-4 flex gap-2">
-    <input name="q" value="{{ request('q') }}" placeholder="Search courses…" class="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-sm">
-    <button class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">Search</button>
+    <input name="q" value="{{ request('q') }}" placeholder="{{ __('Search courses…') }}" class="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    <button class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">{{ __('Search') }}</button>
 </form>
 
 <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
     <table class="w-full text-sm">
         <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
             <tr>
-                <th class="px-5 py-3">Course</th>
-                <th class="px-5 py-3">Category</th>
-                <th class="px-5 py-3">Instructor</th>
-                <th class="px-5 py-3">Lessons</th>
-                <th class="px-5 py-3">Students</th>
-                <th class="px-5 py-3">Price</th>
-                <th class="px-5 py-3">Status</th>
-                <th class="px-5 py-3 text-right">Actions</th>
+                <th class="px-5 py-3">{{ __('Course') }}</th>
+                <th class="px-5 py-3">{{ __('Category') }}</th>
+                <th class="px-5 py-3">{{ __('Instructor') }}</th>
+                <th class="px-5 py-3">{{ __('Lessons') }}</th>
+                <th class="px-5 py-3">{{ __('Students') }}</th>
+                <th class="px-5 py-3">{{ __('Price') }}</th>
+                <th class="px-5 py-3">{{ __('Status') }}</th>
+                <th class="px-5 py-3 text-right">{{ __('Actions') }}</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
@@ -44,11 +44,11 @@
                         </span>
                     </td>
                     <td class="px-5 py-3 text-right">
-                        <a href="{{ route('courses.show', $course->slug) }}" target="_blank" class="text-sm text-slate-600">View</a>
-                        <a href="{{ route('admin.courses.edit', $course) }}" class="ml-3 text-sm font-semibold text-emerald-700">Edit</a>
+                        <a href="{{ route('courses.show', $course->slug) }}" target="_blank" class="text-sm text-slate-600">{{ __('View') }}</a>
+                        <a href="{{ route('admin.courses.edit', $course) }}" class="ml-3 text-sm font-semibold text-emerald-700">{{ __('Edit') }}</a>
                         <form method="POST" action="{{ route('admin.courses.destroy', $course) }}" class="inline" onsubmit="return confirm('Archive this course? Student enrollments, payments, progress, certificates and uploaded files will be preserved. You can restore it from the Recycle Bin.')">
                             @csrf @method('DELETE')
-                            <button class="ml-3 text-sm font-semibold text-amber-700">Archive</button>
+                            <button class="ml-3 text-sm font-semibold text-amber-700">{{ __('Archive') }}</button>
                         </form>
                     </td>
                 </tr>
