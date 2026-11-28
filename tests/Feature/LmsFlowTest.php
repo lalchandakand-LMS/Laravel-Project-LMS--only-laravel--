@@ -38,9 +38,9 @@ class LmsFlowTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee("Alom's English Center")
-            ->assertSee('Choose your learning path')
-            ->assertSee('Online Batches are ongoing!')
-            ->assertSee('See the stats!')
+            ->assertSee('আপনার শেখার পথ বেছে নিন')
+            ->assertSee('অনলাইন ব্যাচে ভর্তি চলছে!')
+            ->assertSee('আমাদের পরিসংখ্যান')
             ->assertSee('Main navigation')
             ->assertSee('Learn')
             ->assertSee('Instructors')
@@ -122,14 +122,14 @@ class LmsFlowTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('Upcoming live classes')
+            ->assertSee('আসন্ন লাইভ ক্লাস')
             ->assertSee('Live speaking practice')
-            ->assertSee('Exams &amp; assessments', false)
+            ->assertSee('পরীক্ষা ও মূল্যায়ন')
             ->assertSee('English progress assessment')
-            ->assertSee('Meet our teachers')
+            ->assertSee('আমাদের শিক্ষকদের সঙ্গে পরিচিত হন')
             ->assertSee('Senior English Teacher')
             ->assertSee('Verified board result: 10 students achieved GPA 5.')
-            ->assertSee('Join an online or classroom batch');
+            ->assertSee('অনলাইন বা সরাসরি ব্যাচে ভর্তি হন');
 
         $admin = User::where('email', 'admin@lms.test')->firstOrFail();
         $this->actingAs($admin)->get('/admin/settings')
