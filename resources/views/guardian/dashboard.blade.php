@@ -1,6 +1,6 @@
 @extends('layouts.portal')
-@section('title', __(__('Guardian dashboard')))
-@section('heading', __(__('Guardian dashboard')))
+@section('title', __('Guardian dashboard'))
+@section('heading', __('Guardian dashboard'))
 @section('content')
 @include('partials.dashboard-banner')
 @php $cur = \App\Models\Setting::get('currency', '৳'); @endphp
